@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="44" viewBox="0 0 46 44" fill="none">
+  <rect width="46" height="44" rx="8" fill="#FE5933"/>
+  <path d="M23 10L28 20H18L23 10Z" fill="white"/>
+  <circle cx="23" cy="28" r="6" fill="white"/>
+  <text x="23" y="38" font-family="Arial, sans-serif" font-size="8" fill="white" text-anchor="middle" font-weight="bold">AI</text>
+</svg>

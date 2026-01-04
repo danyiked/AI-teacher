@@ -3,11 +3,17 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #FE5933;
+  --secondary: #F5F5F5;
+  --muted-foreground: #737373;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -23,4 +29,234 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Utility Classes - Using plain CSS instead of @apply for Tailwind v4 */
+.home-section {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .home-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.companion-card {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.companion-card:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.subject-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.companion-bookmark {
+  padding: 0.5rem;
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+
+.companion-bookmark:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: rgba(254, 89, 51, 0.9);
+}
+
+.btn-sign-in {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-mic {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.companion-list {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.cta-section {
+  background: linear-gradient(to bottom right, rgba(254, 89, 51, 0.1), rgba(254, 89, 51, 0.05));
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cta-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: rgba(254, 89, 51, 0.2);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #e5e5e5;
+  background-color: white;
+  height: 4rem;
+  position: fixed;
+  top: 0;
+  z-index: 50;
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 0.5rem;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary); /* Equivalent to focus:ring-2 focus:ring-primary */
+}
+
+.companion-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .companion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .companion-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.transcript {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: var(--secondary);
+  border-radius: 0.5rem;
+}
+
+.transcript-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 24rem; /* 96 * 0.25rem = 24rem */
+  overflow-y: auto;
+}
+
+.transcript-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3rem; /* 12 * 0.25rem = 3rem */
+  background: linear-gradient(to top, var(--secondary), transparent);
+  pointer-events: none;
+}
+
+.companion-section {
+  flex: 1 1 0%;
+}
+
+.companion-avatar {
+  width: 12rem; /* 48 * 0.25rem = 12rem */
+  height: 12rem; /* 48 * 0.25rem = 12rem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.companion-lottie {
+  width: 100%;
+  height: 100%;
+}
+
+.user-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 639px) { /* max-sm */
+  .user-section {
+    display: none;
+  }
+}
+
+.user-avatar {
+  width: 8rem; /* 32 * 0.25rem = 8rem */
+  height: 8rem; /* 32 * 0.25rem = 8rem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  overflow: hidden;
 }
