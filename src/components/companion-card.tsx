@@ -42,13 +42,13 @@ export const CompanionCard = ({
       {/* Title and Topic */}
       <div className="flex-1">
         <h3 className="text-xl font-bold text-gray-900 mb-2">{name}</h3>
-        <p className="text-sm text-gray-700">Topic: {topic}</p>
+        <p className="text-sm text-gray-800 font-medium">Topic: {topic}</p>
       </div>
 
       {/* Duration */}
-      <div className="flex items-center gap-2 text-gray-800">
+      <div className="flex items-center gap-2 text-gray-900">
         <Clock className="w-4 h-4" />
-        <span className="text-sm font-medium">{duration} mins duration</span>
+        <span className="text-sm font-bold">{duration} mins duration</span>
       </div>
 
       {/* Launch Button */}

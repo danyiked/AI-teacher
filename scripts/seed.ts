@@ -15,10 +15,9 @@ async function main() {
         { name: "Scientists" },
       ],
     });
+    console.log("Seeding finished.");
   } catch (error) {
     console.error("Error seeding default categories", error);
-  } else {
-    console.log("Seeding finished.");
   } finally {
     await db.$disconnect();
   }

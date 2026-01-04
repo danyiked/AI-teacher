@@ -124,10 +124,10 @@ body {
 }
 
 .companion-list {
-  background-color: white;
+  background-color: var(--background);
   border-radius: 0.5rem;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  border: 1px solid var(--secondary);
 }
 
 .cta-section {
@@ -156,8 +156,8 @@ body {
   justify-content: space-between;
   width: 100%;
   padding: 0.5rem 1rem;
-  border-bottom: 1px solid #e5e5e5;
-  background-color: white;
+  border-bottom: 1px solid var(--secondary);
+  background-color: var(--background);
   height: 4rem;
   position: fixed;
   top: 0;

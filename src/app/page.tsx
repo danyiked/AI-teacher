@@ -5,10 +5,10 @@ import { RECENT_SESSIONS } from "@/constants";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-gray-50 pt-20 px-4 md:px-8 lg:px-12 pb-12">
+    <main className="min-h-screen bg-background pt-20 px-4 md:px-8 lg:px-12 pb-12">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Dashboard Header */}
-        <h1 className="text-4xl font-bold text-gray-900">Dashboard</h1>
+        <h1 className="text-4xl font-bold text-foreground">Dashboard</h1>
 
         {/* Popular Companions Section */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

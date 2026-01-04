@@ -44,14 +44,14 @@ export const CompanionsList = ({
   className,
 }: CompanionsListProps) => {
   return (
-    <article className={cn("bg-white rounded-2xl border-2 border-gray-200 p-8", className)}>
-      <h2 className="text-2xl font-bold mb-6">{title}</h2>
+    <article className={cn("bg-background rounded-2xl border-2 border-secondary p-4 md:p-8", className)}>
+      <h2 className="text-2xl font-bold mb-6 text-foreground">{title}</h2>
 
       {/* Table Header */}
-      <div className="grid grid-cols-[2fr_1fr_1fr] gap-4 pb-4 border-b border-gray-200 mb-4">
-        <div className="font-semibold text-gray-700">Lessons</div>
-        <div className="font-semibold text-gray-700">Subject</div>
-        <div className="font-semibold text-gray-700 text-right">Duration</div>
+      <div className="grid grid-cols-[2fr_1fr_1fr] md:grid-cols-[2fr_1fr_1fr] gap-4 pb-4 border-b border-secondary mb-4">
+        <div className="font-semibold text-muted-foreground text-sm md:text-base">Lessons</div>
+        <div className="font-semibold text-muted-foreground text-sm md:text-base">Subject</div>
+        <div className="font-semibold text-muted-foreground text-sm md:text-base text-right">Duration</div>
       </div>
 
       {/* Table Body */}
@@ -60,7 +60,7 @@ export const CompanionsList = ({
           <Link
             key={companion.id}
             href={`/companions/${companion.id}`}
-            className="grid grid-cols-[2fr_1fr_1fr] gap-4 items-center py-4 hover:bg-gray-50 rounded-lg transition-colors group"
+            className="grid grid-cols-[2fr_1fr_1fr] gap-4 items-center py-4 hover:bg-secondary/50 rounded-lg transition-colors group px-2 md:px-4"
           >
             {/* Lesson Info */}
             <div className="flex items-center gap-4">
@@ -71,23 +71,23 @@ export const CompanionsList = ({
                 {getSubjectIcon(companion.subject)}
               </div>
               <div>
-                <h3 className="font-bold text-lg group-hover:text-primary transition-colors">
+                <h3 className="font-bold text-sm md:text-lg group-hover:text-primary transition-colors text-foreground">
                   {companion.name}
                 </h3>
-                <p className="text-sm text-gray-600">Topic: {companion.topic}</p>
+                <p className="text-[10px] md:text-sm text-muted-foreground">Topic: {companion.topic}</p>
               </div>
             </div>
 
             {/* Subject Badge */}
-            <div>
-              <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold bg-gray-900 text-white">
+            <div className="flex justify-start">
+              <span className="inline-block px-2 md:px-4 py-1 rounded-full text-[10px] md:text-sm font-semibold bg-gray-900 text-white">
                 {companion.subject}
               </span>
             </div>
 
             {/* Duration */}
             <div className="text-right">
-              <span className="text-lg font-semibold">{companion.duration} mins</span>
+              <span className="text-sm md:text-lg font-semibold text-foreground">{companion.duration} mins</span>
             </div>
           </Link>
         ))}

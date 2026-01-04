@@ -21,14 +21,14 @@ export default function SignUpPage() {
         redirectUrl: "/sso-callback",
         redirectUrlComplete: "/",
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error:", err);
     }
   };
 
   const handleEmailContinue = async (e: FormEvent) => {
     e.preventDefault();
-    if (!isLoaded || !email) return;
+    if (!signUp) return;
 
     setIsLoading(true);
     try {
@@ -38,19 +38,20 @@ export default function SignUpPage() {
 
       await signUp.prepareEmailAddressVerification({
         strategy: "email_link",
+        redirectUrl: `${window.location.origin}/sso-callback`,
       });
 
       router.push(`/verify-email?email=${encodeURIComponent(email)}`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error:", err);
       setIsLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <main className="min-h-screen flex items-center justify-center bg-background p-4">
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50">
+      <nav className="fixed top-0 left-0 right-0 bg-background border-b border-secondary z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center gap-2">
@@ -64,13 +65,13 @@ export default function SignUpPage() {
             <div className="flex items-center gap-6">
               <Link
                 href="/"
-                className="text-sm font-medium text-gray-700 hover:text-primary"
+                className="text-sm font-medium text-muted-foreground hover:text-primary"
               >
                 Home
               </Link>
               <Link
                 href="/companions"
-                className="text-sm font-medium text-gray-700 hover:text-primary"
+                className="text-sm font-medium text-muted-foreground hover:text-primary"
               >
                 Learning Companions
               </Link>
@@ -81,7 +82,7 @@ export default function SignUpPage() {
 
       {/* Sign Up Card */}
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl border-2 border-gray-300 p-8 shadow-sm">
+        <div className="bg-background rounded-3xl border-2 border-secondary p-8 shadow-sm">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <Image
@@ -93,17 +94,17 @@ export default function SignUpPage() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-2xl font-bold text-center text-gray-900 mb-2">
+          <h1 className="text-2xl font-bold text-center text-foreground mb-2">
             Sign up to Converso
           </h1>
-          <p className="text-center text-sm text-gray-600 mb-8">
+          <p className="text-center text-sm text-muted-foreground mb-8">
             Create your account to start learning
           </p>
 
           {/* Google Sign Up Button */}
           <button
             onClick={handleGoogleSignUp}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors mb-6"
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-secondary rounded-lg hover:bg-secondary transition-colors mb-6"
           >
             <svg width="18" height="18" viewBox="0 0 18 18">
               <path
@@ -123,7 +124,7 @@ export default function SignUpPage() {
                 d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
               />
             </svg>
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-sm font-medium text-foreground">
               Continue with Google
             </span>
           </button>
@@ -131,10 +132,10 @@ export default function SignUpPage() {
           {/* Divider */}
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-secondary"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500">or</span>
+              <span className="px-4 bg-background text-muted-foreground">or</span>
             </div>
           </div>
 
@@ -143,7 +144,7 @@ export default function SignUpPage() {
             <div className="mb-6">
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="block text-sm font-medium text-foreground mb-2"
               >
                 Email Address
               </label>
@@ -154,7 +155,7 @@ export default function SignUpPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="w-full px-4 py-3 border border-secondary rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             </div>
 
@@ -169,7 +170,7 @@ export default function SignUpPage() {
           </form>
 
           {/* Sign In Link */}
-          <p className="text-center text-sm text-gray-600">
+          <p className="text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
               href="/sign-in"
